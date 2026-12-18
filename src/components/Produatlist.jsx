@@ -3,6 +3,12 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import { CardFooter } from "react-bootstrap";
 import Usefetch from "./Usefetch";
+import { FaShoppingCart } from "react-icons/fa";
+import { FaEdit } from "react-icons/fa";
+import { RiDeleteBack2Fill } from "react-icons/ri";
+import { useNavigate } from "react-router-dom";
+import Swal from 'sweetalert2'
+import axios from "axios";
 
 const Produatlist = () => {
   // const [product, setProduct] = useState([]);
@@ -29,7 +35,37 @@ const Produatlist = () => {
   //       setIsloading(false);
   //     });
   // }, []);
-  let {product,error,isloading} = Usefetch("http://localhost:5000/products")
+
+  let navigate = useNavigate();
+
+  let { product, error, isloading,setProduct} = Usefetch(
+    "http://localhost:5000/products",
+  );
+
+
+  let Handledalete = (id)=>{
+     
+      axios.delete(`http://localhost:5000/products/${id}`)
+    .then(()=>{
+      Swal.fire({
+  title: "Are you sure?",
+  text: "You won't be able to revert this!",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonColor: "#3085d6",
+  cancelButtonColor: "#d33",
+  confirmButtonText: "Yes, delete it!"
+}).then((result) => {
+  if (result.isConfirmed) Swal.fire({
+    title: "Deleted!",
+    text: "Your file has been deleted.",
+    icon: "success"
+  });
+});
+    });
+    let Newproductlist = product.filter((item) =>item.id !== id)
+         setProduct(Newproductlist)
+  }
 
   if (isloading) {
     return (
@@ -41,13 +77,18 @@ const Produatlist = () => {
   } else {
     return (
       <div>
+          <article>
+           <h4>To Create new Product</h4>
+              <Button variant="primary" onClick={()=>navigate("/Newproduct")}>Click Me!</Button>
+          </article>
+
         <h1>Product List</h1>
         {product.length !== 0 && (
           <section className="products">
             {product.map((item) => (
               <Card
                 key={item.id}
-                style={{ width: "18rem" }}
+                style={{ width: "21rem" , marginTop:"20px" , paddingTop:"15px"}}
                 className="product1"
               >
                 <center>
@@ -59,11 +100,9 @@ const Produatlist = () => {
                 </center>
 
                 <Card.Body>
-                  <Card.Title>{item.title}</Card.Title>
-
-                  <Card.Text style={{ overflow: "auto", height: "200px" }}>
-                    {item.description}
-                  </Card.Text>
+                  <Card.Title>{item.title}</Card.Title> 
+                 <Card.Text>{item.description}</Card.Text>
+                   <Card.Text>${item.price}</Card.Text>
                 </Card.Body>
 
                 <CardFooter
@@ -73,9 +112,20 @@ const Produatlist = () => {
                     alignItems: "center",
                   }}
                 >
-                  <Card.Text>${item.price}</Card.Text>
-
-                  <Button variant="primary">Add to Cart</Button>
+                  <Button variant="primary">
+                    <FaShoppingCart />
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      navigate(`/UpDateProject/${item.id}`);
+                    }}
+                  >
+                    <FaEdit />
+                  </Button>
+                  <Button variant="danger"  onClick={()=>{Handledalete(item.id)}}>
+                    <RiDeleteBack2Fill />
+                  </Button>
                 </CardFooter>
               </Card>
             ))}

@@ -26,7 +26,7 @@ finally{
          };
          fetchApi()
     },[])
-    return{product,error,isloading}
+    return{product,error,isloading,setProduct}
 
 
 

@@ -17,7 +17,7 @@ const Newproduct = () => {
     title: "",
     price: 500,
     description:
-      "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+     "",
     category: "",
     image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
     rating: {
@@ -60,7 +60,7 @@ const Newproduct = () => {
         title: "",
         price: 500,
         description:
-          "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+          "",
         category: "",
         image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
         rating: {
@@ -100,6 +100,16 @@ const Newproduct = () => {
             label="Category"
             variant="outlined"
             fullWidth
+            onChange={handlechange}
+          />
+          <TextField
+            value={NewProduct.description}
+            name="description"
+            label="Description"
+            variant="outlined"
+            fullWidth
+            multiline
+            rows={4}
             onChange={handlechange}
           />
 

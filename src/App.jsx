@@ -13,6 +13,7 @@ import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
 
 import NavBar from "./components/NovBar";
 import Newproduct from "./components/Newproduct";
+import UpDateProject from "./components/UpDateProject";
 
 const App = () => {
   return (
@@ -31,7 +32,8 @@ const App = () => {
             <Route path="details" element={<Productdetails />} />
           </Route>
 
-          <Route path="/NewProduct" element={<Newproduct/>} />
+          <Route path="/NewProduct" element={<Newproduct />} />
+          <Route path="/UpDateProject/:id" element={<UpDateProject />} />
 
           <Route path="/Login/:newuser" element={<Login />} />
 
